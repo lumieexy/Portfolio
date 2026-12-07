@@ -1,0 +1,4 @@
+# Netlify settings: no build step, the site is the files in this folder.
+[build]
+  publish = "."
+  command = ""

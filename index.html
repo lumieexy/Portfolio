@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241A26">
+<title>Lumi Lee, web designer and developer</title>
+<meta name="description" content="Lumi Lee Xue Yi is a Computer Science graduate in Singapore who designs, builds and launches web apps, including BowCount and LifeQuesting.">
+<meta property="og:title" content="Lumi Lee, web designer and developer">
+<meta property="og:description" content="Computer Science graduate in Singapore. I design and build web apps end to end.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumileexy.netlify.app/">
+<meta property="og:image" content="https://lumileexy.netlify.app/shots/bowcount.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#241A26;      /* aubergine: text */
+  --soft:#6E6470;     /* secondary text */
+  --rasp:#9C2E57;     /* garnet: links, accents */
+  --line:#E6E0E7;
+  --paper:#FDFCFD;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Hanken Grotesk",system-ui,sans-serif;
+  --wrap:min(1160px,100% - 56px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--rasp);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:1.5px}
+:focus-visible{outline:2px solid var(--rasp);outline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
+p{margin:0 0 1em;max-width:62ch}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgb(253 252 253 / .94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:36px;height:72px}
+.mark{font:600 26px/1 var(--display);color:var(--ink);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:32px}
+.top nav a{color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.02em}
+.top nav a:hover{color:var(--rasp)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:2px;background:var(--ink);color:#fff;font:500 15px/1 var(--body);letter-spacing:.03em;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--rasp);border-color:var(--rasp)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.top .btn{padding:11px 20px;font-size:14px}
+
+/* hero */
+.hero{padding:128px 0 112px}
+.hero h1{font-size:clamp(64px,11vw,156px);line-height:.92;letter-spacing:-.015em}
+.hero h1 span{display:block;color:var(--rasp)}
+.hero .lede{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:56px}
+.hero .lede p{grid-column:1/8;font-size:clamp(19px,1.9vw,22px);line-height:1.6;max-width:none}
+.hero .lede aside{grid-column:9/13;border-left:1px solid var(--rasp);padding-left:22px;font-size:15px;color:var(--soft);align-self:start}
+.hero .lede aside b{display:block;font:600 20px/1.2 var(--display);color:var(--ink);margin-bottom:6px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+
+/* sections */
+.sec{border-top:1px solid var(--line);padding:112px 0}
+.sec>.wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.sec h2{grid-column:1/4;font-size:46px;line-height:1}
+.sec .body{grid-column:4/13}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(9,1fr);gap:28px;margin-bottom:120px}
+.proj:last-child{margin-bottom:0}
+.shot{grid-column:1/-1;margin:0;border-radius:3px;padding:clamp(18px,3.4vw,48px) clamp(18px,3.4vw,48px) 0;overflow:hidden;background:var(--tint)}
+.shot img{display:block;width:100%;height:auto;border-radius:3px 3px 0 0;box-shadow:0 18px 44px -28px rgb(36 26 38 / .5)}
+.proj.bc{--tint:#F6EAF0}
+.proj.lq{--tint:#E9EEF8}
+.proj .info{grid-column:1/6}
+.proj .facts{grid-column:6/10;font-size:15px}
+.proj h3{font-size:56px;line-height:1;margin:12px 0 18px}
+.proj .info>p:first-of-type{font-size:19px;line-height:1.6}
+.proj .facts dt{font:600 19px/1.3 var(--display);margin-bottom:6px}
+.proj .facts dd{margin:0 0 20px;color:var(--soft)}
+.proj .does li{padding-left:22px;position:relative;margin-bottom:6px;font-size:16px}
+.proj .does li::before{content:"";position:absolute;left:0;top:.85em;width:12px;height:1px;background:var(--rasp)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.small{font-size:16px;color:var(--soft)}
+
+/* timeline */
+.tl li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.tl li:first-child{padding-top:0}
+.tl time{color:var(--soft);font-size:15px;letter-spacing:.02em;font-variant-numeric:tabular-nums;padding-top:6px}
+.tl h3{font-size:27px;font-weight:600;line-height:1.15}
+.tl .org{color:var(--soft);margin:4px 0 10px;font-size:15px}
+.tl ul li{display:block;border:0;padding:0 0 4px 22px;position:relative;font-size:16px}
+.tl ul li::before{content:"";position:absolute;left:0;top:.85em;width:12px;height:1px;background:var(--rasp)}
+.sub{font:500 30px/1.1 var(--display);margin:72px 0 20px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 28px}
+.skills h3{font-size:24px;font-weight:600;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.skills li{font-size:16px;padding:3px 0}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;padding:128px 0 56px}
+.contact h2{font-size:clamp(52px,8vw,112px);line-height:.95;letter-spacing:-.01em}
+.contact .mail{display:inline-block;margin-top:32px;font:500 clamp(26px,3.4vw,42px)/1.2 var(--display);color:#fff;text-decoration-color:rgb(255 255 255 / .35);text-decoration-thickness:1px;text-underline-offset:10px}
+.contact .mail:hover{color:#F2C6D6;text-decoration-color:#F2C6D6}
+.contact .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 48px;margin-top:56px;font-size:16px}
+.contact .row a{color:#fff}
+.contact .row span{display:block;color:#B9ADBB;font-size:14px;letter-spacing:.02em}
+.contact .row .btn{background:transparent;color:#fff;border-color:rgb(255 255 255 / .6)}
+.contact .row .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:112px;padding-top:24px;border-top:1px solid rgb(255 255 255 / .14);font-size:14px;color:#B9ADBB}
+.foot a{color:#fff}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero{padding:64px 0 72px}
+  .hero .lede p,.hero .lede aside{grid-column:1/-1}
+  .sec{padding:64px 0}
+  .sec h2,.sec .body{grid-column:1/-1}
+  .proj .info,.proj .facts{grid-column:1/-1}
+  .proj h3{font-size:44px}
+  .sec h2{font-size:40px}
+  .skills{grid-template-columns:1fr 1fr}
+  .tl li{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .skills{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .lede,.hero .cta{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lede{animation-delay:.12s}
+  .hero .cta{animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">Lumi Lee</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="Lumi_Lee_Resume.pdf" download>Resume (PDF)</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="name">
+    <h1 id="name">Lumi Lee <span>Xue Yi</span></h1>
+    <div class="lede">
+      <p>I'm a Computer Science graduate in Singapore. I design and build websites and web apps end to end, from the look and feel to the database and hosting. I also coach cheerleading, which is where my first app comes from.</p>
+      <aside><b>Open to</b>Entry-level software engineering, web design and IT roles, and software engineering or information security internships from January to June 2027.</aside>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn alt" href="mailto:lumileexy@gmail.com">Email me</a>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">Work</h2>
+      <div class="body">
+
+        <article class="proj bc">
+          <figure class="shot"><img loading="lazy" src="shots/bowcount.png" width="1440" height="900" alt="BowCount's formation editor: athletes placed on a purple cheer mat, with the skills for each count of the 8-count listed alongside"></figure>
+          <div class="info">
+            <h3>BowCount</h3>
+            <p>A web app where cheer coaches plan a whole routine in one place: formations on the mat, skills on every count, music and count sheets.</p>
+            <p class="small">I choreograph competition routines and edit the music myself, and the planning usually lives across paper, whiteboards and phone videos. Changes get lost.</p>
+            <div class="links"><a class="btn" href="https://bowcount.netlify.app/">Try BowCount</a><a class="btn alt" href="https://github.com/lumieexy/bowcount">View the code</a></div>
+          </div>
+          <dl class="facts">
+            <dt>What it does</dt>
+            <dd><ul class="does">
+              <li>Drag athletes into formations for each 8-count, with mirror, snap, paths and a 3D view</li>
+              <li>Count sheets with music looping and playback speed</li>
+              <li>Record the 3D view with music as a 720p or 1080p video</li>
+              <li>Cloud accounts and team sharing links</li>
+            </ul></dd>
+            <dt>Role</dt><dd>Solo project: design, front end, Supabase back end and hosting</dd>
+          </dl>
+        </article>
+
+        <article class="proj lq">
+          <figure class="shot"><img loading="lazy" src="shots/lifequesting.png" width="1440" height="900" alt="LifeQuesting's Today screen: a pixel hero with fitness, health, money and study stats, next to a list of daily quests"></figure>
+          <div class="info">
+            <h3>LifeQuesting</h3>
+            <p>Level up your real life. LifeQuesting turns fitness, money, study and everyday goals into an RPG.</p>
+            <p class="small">Goals are easier to keep when they feel like a game. I wanted one place for workouts, savings and study, with real rewards for showing up.</p>
+            <div class="links"><a class="btn" href="https://lifequesting.netlify.app/">Try LifeQuesting</a><a class="btn alt" href="https://github.com/lumieexy/lifequest">View the code</a></div>
+          </div>
+          <dl class="facts">
+            <dt>What it does</dt>
+            <dd><ul class="does">
+              <li>Daily quests, and boss battles that break big goals into steps</li>
+              <li>An AI quest coach that suggests quests, powered by Google Gemini</li>
+              <li>Collect Singapore MRT stations and landmarks by visiting them</li>
+              <li>Friends, chat, party quests and weekly duels</li>
+            </ul></dd>
+            <dt>How it's built</dt><dd>Plain HTML, CSS and JavaScript. Supabase for sign-in, saves and chat; an Edge Function calls Gemini. Deploys from GitHub to Netlify.</dd>
+          </dl>
+        </article>
+
+        <p class="small">I also made Bloom, a responsive website template for small businesses, sold in <a href="https://lumileexy.gumroad.com/">my online shop</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <h2 id="exp-h">Experience</h2>
+      <div class="body">
+        <ol class="tl">
+          <li><time>May 2024 – now</time><div><h3>Instructor</h3><p class="org">Cheerforce Singapore</p><ul><li>Plan and deliver cheerleading and gymnastics lessons for 40 students, adapted to each skill level</li><li>Choreograph competition routines and edit music in Adobe Premiere Pro for an international school team</li></ul></div></li>
+          <li><time>Dec 2022 – Dec 2024</time><div><h3>Director of Welfare</h3><p class="org">UOL Computer Science Student Council</p><ul><li>Planned and ran welfare events for the SIM student body on a four-figure budget</li><li>Designed bonding activities across a 40-member council</li></ul></div></li>
+          <li><time>Mar 2019 – Oct 2022</time><div><h3>Coach</h3><p class="org">Bounce Singapore</p><ul><li>Restructured the Flight Academy syllabus into four progressive levels</li><li>Trained and mentored 20 Flight Academy coaches</li></ul></div></li>
+        </ol>
+
+        <h3 class="sub">Education</h3>
+        <ol class="tl">
+          <li><time>Oct 2022 – Apr 2026</time><div><h3>BSc (Hons) Computer Science, Second Class Honours</h3><p class="org">Singapore Institute of Management – University of London</p><ul><li>Software Design and Development, Algorithms and Data Structures, Programming with Data</li></ul></div></li>
+          <li><time>Apr 2019 – Apr 2022</time><div><h3>Diploma in Aeronautical Engineering</h3><p class="org">Singapore Polytechnic</p><ul><li>Introduction to Programming, Internet of Things with Python, Computer-Aided Design</li></ul></div></li>
+          <li><time>Certification</time><div><h3>AWS Certified Cloud Practitioner</h3><p class="org">Amazon Web Services</p></div></li>
+        </ol>
+
+        <h3 class="sub">Awards</h3>
+        <ol class="tl">
+          <li><time>2025</time><div><h3>2nd Prize, Mixed Team Senior Division</h3><p class="org">Japan Open Cheerleading Championships</p></div></li>
+          <li><time>2025</time><div><h3>2nd Prize, Female Group Division</h3><p class="org">Ocean Cheerleading Championships, Taiwan</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 id="skills-h">Skills</h2>
+      <div class="body skills">
+        <div><h3>Web</h3><ul><li>HTML, CSS, JavaScript</li><li>Responsive, mobile-first design</li><li>UI design</li><li>Installable web apps (PWA)</li></ul></div>
+        <div><h3>Backend and cloud</h3><ul><li>Supabase, MySQL</li><li>Netlify</li><li>Git, GitHub, GitHub Actions</li><li>Google Gemini API</li></ul></div>
+        <div><h3>Design and media</h3><ul><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe Premiere Pro</li><li>Canva</li></ul></div>
+        <div><h3>Other programming</h3><ul><li>Python, C++</li><li>React Native</li><li>Unity 3D</li><li>Microsoft Office</li></ul></div>
+        <div><h3>Languages</h3><ul><li>English (native)</li><li>Chinese (intermediate)</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work together.</h2>
+    <a class="mail" href="mailto:lumileexy@gmail.com">lumileexy@gmail.com</a>
+    <div class="row">
+      <div><span>Phone</span><a href="tel:+6593500494">+65 9350 0494</a></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/lumileexy/">linkedin.com/in/lumileexy</a></div>
+      <div><span>GitHub</span><a href="https://github.com/lumieexy">github.com/lumieexy</a></div>
+      <div><a class="btn" href="Lumi_Lee_Resume.pdf" download>Download resume</a></div>
+    </div>
+    <div class="foot">
+      <p>Designed and built by Lumi Lee in Singapore.</p>
+      <p>Prefer something playful? <a href="play.html">Walk the cheer-mat version of this portfolio</a>.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
