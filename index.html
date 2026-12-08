@@ -191,6 +191,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .contact{border-radius:28px 28px 0 0;padding-top:88px}
 }
 @media (max-width:520px){.skills{grid-template-columns:1fr}}
+@media (pointer:coarse){html{scroll-snap-type:y proximity}.story .pt{scroll-snap-align:start;scroll-snap-stop:always}} /* a flick on a phone stops at each scene */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .scene,.scene.on,.s-proj figure{transition:none;transform:none}
@@ -500,7 +501,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   function onMotion(e) {
     const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
     const now = performance.now(), m = Math.hypot(a.x, a.y, a.z);
-    if (Math.abs(m - 9.81) < 11 || now < calm) return; // a real shake, not a tilt
+    if (Math.abs(m - 9.81) < 8 || now < calm) return; // a real shake, not a tilt
     jolts = jolts.filter(t => now - t < 900); jolts.push(now);
     if (jolts.length < 3) return;
     jolts = []; calm = now + 1200; poked = now;
@@ -509,10 +510,11 @@ ul,ol{margin:0;padding:0;list-style:none}
     kick();
   }
   addEventListener('devicemotion', onMotion);
-  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') // iPhone only sends motion after asking, on a tap
-    stage.addEventListener('pointerdown', () => DeviceMotionEvent.requestPermission().catch(() => {}), { once: true });
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') // iPhone only sends motion after asking, and only from a tap (click)
+    stage.addEventListener('click', () => DeviceMotionEvent.requestPermission().catch(() => {}), { once: true });
   const touch = matchMedia('(pointer: coarse)').matches;
-  psst.dataset.hint = touch ? '// psst: swirl the stars sideways, or shake your phone' : '// psst: stir the stars with your cursor';
+  psst.dataset.hint = !touch ? '// psst: stir the stars with your cursor' : ios ? '// psst: swirl the stars, or tap and shake' : '// psst: swirl the stars, or shake your phone';
   stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) poke(e); });
   stage.addEventListener('pointerdown', poke);
   for (const ev of ['pointerleave', 'pointercancel']) stage.addEventListener(ev, () => { ptr = null; });

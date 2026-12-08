@@ -226,22 +226,22 @@ function drawSpot(s,t){const[x,y]=pos(s),r=R(),v=seen.has(s.id),pulse=(!v&&!redu
  ctx.font=`400 ${Math.max(16,r*.42)}px Fraunces,Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=v?s.color:'#ECE8E3';ctx.fillText(s.label,x,y+r*1.3)}
 
 // A small cheerleader: ponytail and bow, shell top, pleated skirt, poms in hand.
-function drawChar(c,x,y,r,face,moving,t,lk,ph,pose){pose=pose||{};const bob=moving&&!reduce?Math.abs(Math.sin(t*12+ph))*r*.18:0,sw=moving&&!reduce?Math.sin(t*12+ph):0,ink='#2a1f2b';
+function drawChar(c,x,y,r,face,moving,t,lk,ph,pose){pose=pose||{};const live=!reduce,bob=moving&&live?Math.abs(Math.sin(t*12+ph))*r*.18:live?Math.sin(t*2.4+ph)*r*.025:0,sw=moving&&live?Math.sin(t*12+ph):0,idle=!moving&&live?Math.sin(t*2.4+ph):0,blink=live&&(t+ph*.7)%3.7<.13,ink='#2a1f2b';
  if(!pose.noShadow){const sh=1/(1+(pose.lift||0)/(r*3));c.beginPath();c.ellipse(x,y+r*1.12,r*.6*sh,r*.16*sh,0,0,7);c.fillStyle='rgba(0,0,0,.28)';c.fill()}
- c.save();c.translate(x,y-bob-(pose.lift||0));if(pose.rot){c.translate(0,r*.35);c.rotate(pose.rot*face);c.translate(0,-r*.35)}c.scale(face,1);c.lineCap='round';c.lineJoin='round';
- const arm=sd=>{const up=pose.up,px=up?sd*r*.5:sd*r*.55,py=up?-r*.98:r*.5-sw*sd*r*.12;c.strokeStyle=lk.skin;c.lineWidth=r*.11;c.beginPath();c.moveTo(sd*r*.2,r*.17);c.quadraticCurveTo(sd*r*.46,up?-r*.2:r*.28,px,py);c.stroke();
+ c.save();c.translate(x,y-bob-(pose.lift||0));if(pose.rot){c.translate(0,r*.35);c.rotate(pose.rot*face);c.translate(0,-r*.35)}c.scale(face,1);c.lineCap='round';c.lineJoin='round';if(sw){c.translate(0,r);c.rotate(sw*.07);c.translate(0,-r)} // sway from the feet as she steps
+ const arm=sd=>{const up=pose.up,px=up?sd*r*.5+sd*idle*r*.04:sd*r*.55+sw*sd*r*.06,py=up?-r*.98:r*.5-sw*sd*r*.24-idle*r*.03;c.strokeStyle=lk.skin;c.lineWidth=r*.11;c.beginPath();c.moveTo(sd*r*.2,r*.17);c.quadraticCurveTo(sd*r*.46,up?-r*.2:r*.28,px,py);c.stroke();
   c.fillStyle=lk.bow;for(let k=0;k<8;k++){const a=k/8*Math.PI*2+sd;c.beginPath();c.arc(px+Math.cos(a)*r*.1,py+Math.sin(a)*r*.1,r*.12,0,7);c.fill()}c.beginPath();c.arc(px-r*.03,py-r*.03,r*.07,0,7);c.fillStyle='rgba(255,255,255,.3)';c.fill()};
  // hair behind the head
- c.fillStyle=lk.hair;const swing=sw*r*.08;
+ c.fillStyle=lk.hair;const swing=sw*r*.16+idle*r*.03;
  if(lk.style==='Ponytail'){c.beginPath();c.moveTo(-r*.22,-r*.72);c.bezierCurveTo(-r*.95,-r*.86,-r*1.02+swing,-r*.1,-r*.7+swing,r*.26);c.quadraticCurveTo(-r*.68,-r*.25,-r*.3,-r*.36);c.closePath();c.fill()}
  if(lk.style==='Bun'){c.beginPath();c.arc(-r*.04,-r*.86,r*.22,0,7);c.fill()}
  if(lk.style==='Pigtails'){for(const sd of[-1,1]){c.beginPath();c.ellipse(sd*r*.58+swing*.5,-r*.06,r*.15,r*.32,sd*.35,0,7);c.fill()}}
  if(lk.style==='Short'){c.beginPath();c.ellipse(0,-r*.22,r*.56,r*.5,0,0,7);c.fill()}
  if(pose.up){arm(-1);arm(1)}
  // legs and sneakers
- for(const sd of[-1,1]){const lo=sw*sd*r*.06;c.fillStyle=lk.skin;c.fillRect(sd*r*.15-r*.06,r*.76,r*.12,r*.28-lo);c.beginPath();c.ellipse(sd*r*.15+r*.04,r*1.05-lo,r*.12,r*.065,0,0,7);c.fillStyle='#ECE8E3';c.fill()}
+ for(const sd of[-1,1]){const lo=Math.max(0,sw*sd)*r*.12,fx=sw*sd*r*.1,lx=sd*r*.15;c.strokeStyle=lk.skin;c.lineWidth=r*.12;c.lineCap='butt';c.beginPath();c.moveTo(lx,r*.76);c.lineTo(lx+fx,r*1.04-lo);c.stroke();c.lineCap='round';c.beginPath();c.ellipse(lx+fx+r*.04,r*1.05-lo,r*.12,r*.065,0,0,7);c.fillStyle='#ECE8E3';c.fill()} // legs step forward and back
  // pleated skirt with a ribbon hem
- c.beginPath();c.moveTo(-r*.3,r*.52);c.lineTo(r*.3,r*.52);c.lineTo(r*.46,r*.84);c.lineTo(-r*.46,r*.84);c.closePath();c.fillStyle=lk.uni;c.fill();
+ const sk=-sw*r*.05;c.beginPath();c.moveTo(-r*.3,r*.52);c.lineTo(r*.3,r*.52);c.lineTo(r*.46+sk,r*.84);c.lineTo(-r*.46+sk,r*.84);c.closePath();c.fillStyle=lk.uni;c.fill(); // the skirt swishes behind the step
  c.strokeStyle='rgba(0,0,0,.2)';c.lineWidth=r*.025;c.beginPath();for(const k of[-.2,0,.2]){c.moveTo(k*r,r*.56);c.lineTo(k*r*1.5,r*.82)}c.stroke();c.fillStyle=lk.bow;c.fillRect(-r*.43,r*.77,r*.86,r*.035);
  // shell top with a V neck and a little star
  c.beginPath();c.roundRect(-r*.26,r*.06,r*.52,r*.52,r*.14);c.fillStyle=lk.uni;c.fill();c.strokeStyle=lk.bow;c.lineWidth=r*.05;c.beginPath();c.moveTo(-r*.15,r*.08);c.lineTo(0,r*.25);c.lineTo(r*.15,r*.08);c.stroke();star(c,r*.02,r*.4,r*.08,lk.bow);
@@ -250,7 +250,7 @@ function drawChar(c,x,y,r,face,moving,t,lk,ph,pose){pose=pose||{};const bob=movi
  c.beginPath();c.arc(0,-r*.33,r*.5,Math.PI*.95,Math.PI*2.03);c.quadraticCurveTo(r*.35,-r*.5,0,-r*.48);c.quadraticCurveTo(-r*.3,-r*.45,-r*.49,-r*.2);c.closePath();c.fillStyle=lk.hair;c.fill();
  const[bx,by]=lk.style==='Ponytail'?[-r*.3,-r*.7]:lk.style==='Bun'?[-r*.04,-r*.68]:[r*.06,-r*.8];ribbon(c,bx,by,r*.24,lk.bow);
  // face: lashes, shine, smile, blush
- for(const ex of[r*.06,r*.3]){c.beginPath();c.ellipse(ex,-r*.27,r*.045,r*.065,0,0,7);c.fillStyle=ink;c.fill();c.beginPath();c.arc(ex+r*.015,-r*.295,r*.017,0,7);c.fillStyle='#fff';c.fill()}
+ for(const ex of[r*.06,r*.3]){c.beginPath();c.ellipse(ex,-r*.27,r*.045,blink?r*.012:r*.065,0,0,7);c.fillStyle=ink;c.fill();if(!blink){c.beginPath();c.arc(ex+r*.015,-r*.295,r*.017,0,7);c.fillStyle='#fff';c.fill()}}
  c.strokeStyle=ink;c.lineWidth=r*.025;c.beginPath();c.moveTo(r*.34,-r*.3);c.lineTo(r*.38,-r*.33);c.moveTo(r*.02,-r*.3);c.lineTo(-r*.02,-r*.33);c.stroke();
  c.lineWidth=r*.03;c.beginPath();c.arc(r*.18,-r*.17,r*.07,Math.PI*.15,Math.PI*.85);c.stroke();
  c.fillStyle='rgba(227,120,150,.38)';for(const bxx of[-r*.04,r*.4]){c.beginPath();c.ellipse(bxx,-r*.15,r*.07,r*.04,0,0,7);c.fill()}
