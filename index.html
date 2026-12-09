@@ -553,9 +553,9 @@ html:has(dialog[open]){overflow:hidden} /* the page stays put behind the full-sc
   }
   const box = (x0, y0, x1, y1) => ({ x: x0 * W, y: y0 * H, w: (x1 - x0) * W, h: (y1 - y0) * H });
   const word = (g, w, h) => {
-    g.font = '600 100px "Hanken Grotesk"'; const size = Math.min(w / g.measureText('LUMI').width * 100 * .9, h / .78);
+    g.font = '600 100px "Hanken Grotesk"'; const size = Math.min(w / g.measureText('LUMI').width * 100 * .9, h * .42 / .78);
     g.font = `600 ${size}px "Hanken Grotesk"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = size * .07; g.lineJoin = 'round';
-    g.fillText('LUMI', w / 2, h / 2 + size * .05); g.strokeText('LUMI', w / 2, h / 2 + size * .05); // even strokes so no letter falls between dots
+    g.fillText('LUMI', w / 2, h * .26 + size * .05); g.strokeText('LUMI', w / 2, h * .26 + size * .05); // even strokes so no letter falls between dots
   };
   const heartShape = (g, w, h) => {
     const s = Math.min(w, h); g.translate(w / 2, h / 2 + s * .03); g.scale(s / 34, s / 34); g.beginPath();
