@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" role="img" aria-label="Lumi Lee">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B7A1F2"/>
+      <stop offset="1" stop-color="#E3A1B4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B7A1F2"/>
+      <stop offset=".5" stop-color="#E3A1B4"/>
+      <stop offset="1" stop-color="#B7A1F2"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E3A1B4" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#E3A1B4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- card with a gradient keyline border -->
+  <rect x="1.5" y="1.5" width="417" height="137" rx="18" fill="#0F1117" stroke="url(#edge)" stroke-width="3"/>
+  <!-- monogram -->
+  <circle cx="62" cy="70" r="50" fill="url(#halo)"/>
+  <rect x="16" y="24" width="92" height="92" rx="46" fill="none" stroke="url(#g)" stroke-width="2" opacity=".8"/>
+  <text x="62" y="88" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="52" fill="url(#g)" letter-spacing="-1">L<tspan dx="-2">L</tspan></text>
+  <path d="M62 28 L65 39 L76 42 L65 45 L62 56 L59 45 L48 42 L59 39 Z" fill="#ECE8E3" filter="url(#soft)"/>
+  <!-- wordmark -->
+  <text x="138" y="72" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="42" fill="#ECE8E3" letter-spacing="-0.5">Lumi <tspan fill="url(#g)">Lee</tspan></text>
+  <rect x="140" y="82" width="36" height="2" rx="1" fill="url(#g)"/>
+  <text x="186" y="88" font-family="'Hanken Grotesk', Helvetica, Arial, sans-serif" font-weight="600" font-size="10.5" fill="#9A9FAE" letter-spacing="2.6">WEB DESIGN · GAMES</text>
+</svg>
